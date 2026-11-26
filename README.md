@@ -1,22 +1,41 @@
-# Feedback WordPress starter
+# Feedback WordPress Starter
 
-This repository contains a classic WordPress theme and two standalone plugins. The files are intentionally small and load without requiring Composer, npm, a database migration, or custom configuration.
+This repository contains the authentic 90s grunge zine WordPress theme (**Grunge**) and the **Feedback Core** plugin, built to match the Feedback Magazine design specification (`feedback.pdf`).
 
-## Install on Hostinger
+## Quick Setup (1-Click)
 
-1. Upload `themes/grunge` to `wp-content/themes/grunge` (or zip the `grunge` folder and upload it under **Appearance → Themes → Add New → Upload Theme**).
-2. Activate **Grunge** from **Appearance → Themes**.
-3. Upload each plugin folder separately to `wp-content/plugins/` or zip each folder and install it under **Plugins → Add New → Upload Plugin**.
-4. Activate **Feedback Core**. **Feedback Editorial** is an optional, independent placeholder and can remain inactive until it has a feature.
+1. **Install Theme & Plugin**:
+   - Copy or upload `themes/grunge` to `wp-content/themes/grunge` and activate **Grunge** in **Appearance → Themes**.
+   - Copy or upload `plugins/feedback-core` to `wp-content/plugins/feedback-core` and activate **Feedback Core** in **Plugins**.
+2. **Generate Pages & Menu**:
+   - In your WordPress dashboard, click the new top-level menu item **Feedback Mag** (or click the setup notice).
+   - Click the blue **"Generate All 5 Magazine Pages & Menu Now"** button.
+   - That's it! WordPress will automatically generate:
+     - **Home** (Static Front Page, 3-column zine grid with photo carousel)
+     - **Read Articles** (Bento newspaper grid)
+     - **Issue Archive** (4-column issue archive with inline search)
+     - **Schedule** (Release calendar with circled drop dates)
+     - **Team & Contact** (Circular member portraits, bio carousel, business & social contact)
+     - The **Primary Navigation Menu** linked to the 3D taped navbar buttons.
 
-The `mu-plugins/feedback-bootstrap.php` file is optional. Copy it to `wp-content/mu-plugins/` only if you want the reserved must-use bootstrap loaded automatically; ordinary plugins do not require it.
+---
 
-## Magazine content
+## Where Everything Lives in the WordPress UI
 
-Activate **Feedback Core** to add the **Issues**, **Release Schedule**, and **Team Members** sections to the dashboard. Add a featured image to each issue for its cover, then upload its PDF in **Media**, copy the file URL, and paste it into the issue's **PDF download URL** box. Create release entries with a publication date. Add team members with portraits, optional pronouns, and a short bio.
+### 1. The 5 Main Pages
+All 5 pages live in **Dashboard → Pages → All Pages**:
+- **Home**: Assigned as Front Page under **Settings → Reading**. Uses `front-page.php`.
+- **Read Articles**: Assigned as Posts page or uses template **Read Articles**.
+- **Issue Archive**: Uses template **Issue Archive**.
+- **Schedule**: Uses template **Release Schedule**.
+- **Team & Contact**: Uses template **Team & Contact**.
 
-The theme supplies the homepage, article listing, issue archive (`/issues/`), and individual issue layouts. Create a page for the release schedule and choose the **Release Schedule** template. Create a Team & Contact page and choose **Team & Contact**; put the contact email and social links in that page's editor content. Assign a static homepage in **Settings → Reading** to provide the homepage introduction, and assign the articles page as the **Posts page**. Add the four navigation links in **Appearance → Menus**: Read Articles, Issue Archive, Schedule, and Team/Contact. If the issue archive route does not open after plugin activation, save **Settings → Permalinks** once to refresh WordPress rewrite rules.
+### 2. How to Fill Out Custom Info
 
-For the collage masthead, set a site logo and a wide header image in the theme's **Customize → Header Media** controls. The CSS texture remains visible over the image, and article, issue, and team cards use their WordPress featured images in grayscale.
-
-The theme uses classic PHP templates and reusable template parts. Feedback Core provides the editorial content types and fields used by the issue, schedule, and team templates; Feedback Editorial remains an optional placeholder.
+| Feature | Where it Lives in Admin | How to Fill it Out |
+| :--- | :--- | :--- |
+| **Magazine Issues & PDF Downloads** | **Issues → Add New Issue** | • Set **Title** (e.g. `Issue: FB#1`).<br>• Set **Featured Image** (this becomes the zine cover).<br>• In **Issue Details**: enter Issue Label (`FB#1`), Display Date (`MM/DD/YY`), and paste the PDF download URL uploaded in Media. |
+| **Release Dates & January Calendar** | **Release Schedule → Add Release** | • Set Title (e.g. `Feedback Issue #1 Launch Show`).<br>• Set **Release / Drop Date** (e.g. `2026-01-30`). The January calendar automatically circles this date with a white ring!<br>• Add description/notes (appears in the homepage `UPCOMING` list). |
+| **Team Members & Portraits** | **Team Members → Add Team Member** | • Set Title (Member's Name in all-caps, e.g. `ALEX RIVERA`).<br>• Set **Featured Image** (circular cropped portrait).<br>• Set **Pronouns** field (e.g. `THEY / THEM`).<br>• In main editor: write bio paragraph. |
+| **Contact Info & Social Handles** | **Appearance → Customize → Feedback Magazine Settings** | • **Business Inquiry Email**: default `inquiry@feedbackmag.net`.<br>• **Instagram Link**: default `https://instagram.com/feedbackmag`.<br>• **GryphLife Org Name**: default `Feedback Magazine`.<br>• **Homepage Intro Heading**: default `WHAT'S FEEDBACK`. |
+| **Concert Header Photo & Logo** | **Appearance → Customize → Header Media** & **Site Identity** | • Upload custom header photo or logo (defaults to the authentic concert crowd and distressed logo). |

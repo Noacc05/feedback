@@ -78,16 +78,34 @@ function grunge_enqueue_styles() {
 	// Main stylesheet
 	wp_enqueue_style( 'grunge-style', get_stylesheet_uri(), array( 'grunge-fonts' ), wp_get_theme()->get( 'Version' ) );
 
-	// Inline CSS variables for Customizer overrides
+	// Absolute asset URLs injected as CSS variables for guaranteed cross-browser rendering
+	$theme_uri     = get_template_directory_uri();
+	$tape_bg_1     = $theme_uri . '/assets/images/tape-blank.png';
+	$tape_bg_2     = $theme_uri . '/assets/images/tape-blank-2.png';
+	$torn_divider  = $theme_uri . '/assets/images/torn-edge-strip.png';
+	$default_bg    = $theme_uri . '/assets/images/header-concert.jpg';
+
 	$text_color    = sanitize_hex_color( get_theme_mod( 'grunge_text_color', '#f4f1e9' ) );
 	$accent_color  = sanitize_hex_color( get_theme_mod( 'grunge_accent_color', '#ffffff' ) );
 	$surface_color = sanitize_hex_color( get_theme_mod( 'grunge_surface_color', '#121212' ) );
 
 	$custom_css = sprintf(
-		':root{--grunge-text:%1$s;--grunge-accent:%2$s;--grunge-surface:%3$s;}',
+		':root{
+			--grunge-text:%1$s;
+			--grunge-accent:%2$s;
+			--grunge-surface:%3$s;
+			--tape-bg-1: url("%4$s");
+			--tape-bg-2: url("%5$s");
+			--torn-divider-bg: url("%6$s");
+			--header-default-bg: url("%7$s");
+		}',
 		$text_color ? $text_color : '#f4f1e9',
 		$accent_color ? $accent_color : '#ffffff',
-		$surface_color ? $surface_color : '#121212'
+		$surface_color ? $surface_color : '#121212',
+		esc_url_raw( $tape_bg_1 ),
+		esc_url_raw( $tape_bg_2 ),
+		esc_url_raw( $torn_divider ),
+		esc_url_raw( $default_bg )
 	);
 	wp_add_inline_style( 'grunge-style', $custom_css );
 }
@@ -140,7 +158,7 @@ function grunge_customize_register( $wp_customize ) {
 	// Section: Feedback Magazine Settings
 	$wp_customize->add_section( 'grunge_feedback_section', array(
 		'title'       => __( 'Feedback Magazine Settings', 'grunge' ),
-		'description' => __( 'Manage content displayed across the zine templates.', 'grunge' ),
+		'description' => __( 'Manage content displayed across the zine templates (Contact info, social handles, intro title).', 'grunge' ),
 		'priority'    => 30,
 	) );
 
@@ -151,9 +169,10 @@ function grunge_customize_register( $wp_customize ) {
 		'transport'         => 'refresh',
 	) );
 	$wp_customize->add_control( 'grunge_intro_title', array(
-		'label'   => __( 'Homepage Intro Heading', 'grunge' ),
-		'section' => 'grunge_feedback_section',
-		'type'    => 'text',
+		'label'       => __( 'Homepage Intro Heading', 'grunge' ),
+		'description' => __( 'The big heading in the left column on the homepage.', 'grunge' ),
+		'section'     => 'grunge_feedback_section',
+		'type'        => 'text',
 	) );
 
 	// Contact Email
@@ -163,9 +182,10 @@ function grunge_customize_register( $wp_customize ) {
 		'transport'         => 'refresh',
 	) );
 	$wp_customize->add_control( 'grunge_contact_email', array(
-		'label'   => __( 'Contact Email (For Business)', 'grunge' ),
-		'section' => 'grunge_feedback_section',
-		'type'    => 'email',
+		'label'       => __( 'Business Inquiry Email', 'grunge' ),
+		'description' => __( 'Displayed in the "For Business:" section on the Team & Contact page.', 'grunge' ),
+		'section'     => 'grunge_feedback_section',
+		'type'        => 'email',
 	) );
 
 	// Instagram URL
@@ -175,9 +195,10 @@ function grunge_customize_register( $wp_customize ) {
 		'transport'         => 'refresh',
 	) );
 	$wp_customize->add_control( 'grunge_instagram_url', array(
-		'label'   => __( 'Instagram Link', 'grunge' ),
-		'section' => 'grunge_feedback_section',
-		'type'    => 'url',
+		'label'       => __( 'Instagram Link / URL', 'grunge' ),
+		'description' => __( 'URL linked under "Instagram: ~~~~~~~~~~" on the Team & Contact page.', 'grunge' ),
+		'section'     => 'grunge_feedback_section',
+		'type'        => 'url',
 	) );
 
 	// GryphLife / Student Life Org Name
@@ -187,9 +208,10 @@ function grunge_customize_register( $wp_customize ) {
 		'transport'         => 'refresh',
 	) );
 	$wp_customize->add_control( 'grunge_gryphlife_name', array(
-		'label'   => __( 'GryphLife / Org Name', 'grunge' ),
-		'section' => 'grunge_feedback_section',
-		'type'    => 'text',
+		'label'       => __( 'GryphLife / Organization Name', 'grunge' ),
+		'description' => __( 'Organization name displayed under GryphLife on the Team & Contact page.', 'grunge' ),
+		'section'     => 'grunge_feedback_section',
+		'type'        => 'text',
 	) );
 
 	// Design Section: Colors
