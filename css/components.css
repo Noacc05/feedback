@@ -1,0 +1,39 @@
+.logo {
+  color: #eee9dd;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: block;
+  padding: 16px 18px;
+  color: #eee9dd;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  background: #444;
+}
+
+@media (max-width: 520px) {
+  .nav-links a {
+    padding: 14px 12px 14px 0;
+  }
+}
