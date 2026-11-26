@@ -1,11 +1,15 @@
 <?php
-/** Theme setup and Customizer settings. */
+/**
+ * Theme setup, menus, assets, and Customizer controls for Grunge.
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Set up features exposed by WordPress in the dashboard. */
+/**
+ * Theme setup.
+ */
 function grunge_theme_setup() {
 	load_theme_textdomain( 'grunge', get_template_directory() . '/languages' );
 
@@ -17,10 +21,25 @@ function grunge_theme_setup() {
 		'flex-height' => true,
 		'flex-width'  => true,
 	) );
-	add_theme_support( 'custom-background', array(
-		'default-color' => '111111',
+	add_theme_support( 'custom-header', array(
+		'default-image' => get_template_directory_uri() . '/assets/images/header-concert.jpg',
+		'width'         => 1600,
+		'height'        => 700,
+		'flex-width'    => true,
+		'flex-height'   => true,
 	) );
-	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
+	add_theme_support( 'custom-background', array(
+		'default-color' => '0d0d0d',
+	) );
+	add_theme_support( 'html5', array(
+		'search-form',
+		'comment-form',
+		'comment-list',
+		'gallery',
+		'caption',
+		'style',
+		'script',
+	) );
 
 	register_nav_menus( array(
 		'primary' => __( 'Primary Menu', 'grunge' ),
@@ -28,7 +47,9 @@ function grunge_theme_setup() {
 }
 add_action( 'after_setup_theme', 'grunge_theme_setup' );
 
-/** Register a widget area so footer content can be managed in the dashboard. */
+/**
+ * Register widget area.
+ */
 function grunge_register_widget_areas() {
 	register_sidebar( array(
 		'name'          => __( 'Footer Widgets', 'grunge' ),
@@ -42,64 +63,146 @@ function grunge_register_widget_areas() {
 }
 add_action( 'widgets_init', 'grunge_register_widget_areas' );
 
-/** Load the theme stylesheet and apply saved Customizer values. */
+/**
+ * Enqueue styles and web fonts.
+ */
 function grunge_enqueue_styles() {
-	wp_enqueue_style( 'grunge-style', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+	// Google Fonts: Oswald (Headlines) & Courier Prime (Typewriter copy)
+	wp_enqueue_style(
+		'grunge-fonts',
+		'https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600;700&display=swap',
+		array(),
+		null
+	);
 
-	$body_font = grunge_get_font_stack( get_theme_mod( 'grunge_body_font', 'system' ) );
-	$heading_font = grunge_get_font_stack( get_theme_mod( 'grunge_heading_font', 'system' ) );
-	$text_color = sanitize_hex_color( get_theme_mod( 'grunge_text_color', '#f4f1e9' ) );
-	$accent_color = sanitize_hex_color( get_theme_mod( 'grunge_accent_color', '#d6d2ca' ) );
-	$muted_color = sanitize_hex_color( get_theme_mod( 'grunge_muted_color', '#a7a39b' ) );
-	$surface_color = sanitize_hex_color( get_theme_mod( 'grunge_surface_color', '#222222' ) );
-	$font_size = absint( get_theme_mod( 'grunge_font_size', 16 ) );
-	$font_size = min( 22, max( 14, $font_size ) );
+	// Main stylesheet
+	wp_enqueue_style( 'grunge-style', get_stylesheet_uri(), array( 'grunge-fonts' ), wp_get_theme()->get( 'Version' ) );
+
+	// Inline CSS variables for Customizer overrides
+	$text_color    = sanitize_hex_color( get_theme_mod( 'grunge_text_color', '#f4f1e9' ) );
+	$accent_color  = sanitize_hex_color( get_theme_mod( 'grunge_accent_color', '#ffffff' ) );
+	$surface_color = sanitize_hex_color( get_theme_mod( 'grunge_surface_color', '#121212' ) );
 
 	$custom_css = sprintf(
-		':root{--grunge-body-font:%1$s;--grunge-heading-font:%2$s;--grunge-text:%3$s;--grunge-accent:%4$s;--grunge-muted:%5$s;--grunge-surface:%6$s;--grunge-font-size:%7$dpx;}',
-		$body_font,
-		$heading_font,
+		':root{--grunge-text:%1$s;--grunge-accent:%2$s;--grunge-surface:%3$s;}',
 		$text_color ? $text_color : '#f4f1e9',
-		$accent_color ? $accent_color : '#d6d2ca',
-		$muted_color ? $muted_color : '#a7a39b',
-		$surface_color ? $surface_color : '#222222',
-		$font_size
+		$accent_color ? $accent_color : '#ffffff',
+		$surface_color ? $surface_color : '#121212'
 	);
 	wp_add_inline_style( 'grunge-style', $custom_css );
 }
 add_action( 'wp_enqueue_scripts', 'grunge_enqueue_styles' );
 
-/** Return one of the theme's built-in, safe font stacks. */
-function grunge_get_font_stack( $font ) {
-	$fonts = array(
-		'system' => '-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
-		'sans'   => 'Arial,Helvetica,sans-serif',
-		'serif'  => 'Georgia,"Times New Roman",serif',
-		'mono'   => 'ui-monospace,SFMono-Regular,Menlo,monospace',
-	);
-
-	return isset( $fonts[ $font ] ) ? $fonts[ $font ] : $fonts['system'];
+/**
+ * Fallback menu output matching the exact 4 taped nav links in the design.
+ */
+function grunge_fallback_menu() {
+	$read_page_id = (int) get_option( 'page_for_posts' );
+	$read_url     = $read_page_id ? get_permalink( $read_page_id ) : home_url( '/articles/' );
+	$issues_url   = home_url( '/issues/' );
+	$sched_url    = home_url( '/schedule/' );
+	$team_url     = home_url( '/team-contact/' );
+	?>
+	<ul class="tape-nav__list">
+		<li class="tape-nav__item tape-nav__item--1">
+			<a href="<?php echo esc_url( $read_url ); ?>"><?php esc_html_e( 'READ ARTICLES', 'grunge' ); ?></a>
+		</li>
+		<li class="tape-nav__item tape-nav__item--2">
+			<a href="<?php echo esc_url( $issues_url ); ?>"><?php esc_html_e( 'ISSUE ARCHIVE', 'grunge' ); ?></a>
+		</li>
+		<li class="tape-nav__item tape-nav__item--3">
+			<a href="<?php echo esc_url( $sched_url ); ?>"><?php esc_html_e( 'SCHEDULE', 'grunge' ); ?></a>
+		</li>
+		<li class="tape-nav__item tape-nav__item--4">
+			<a href="<?php echo esc_url( $team_url ); ?>"><?php esc_html_e( 'TEAM/CONTACT', 'grunge' ); ?></a>
+		</li>
+	</ul>
+	<?php
 }
 
-/** Sanitize font selectors to the supported stack names. */
-function grunge_sanitize_font( $font ) {
-	$allowed = array( 'system', 'sans', 'serif', 'mono' );
-	return in_array( $font, $allowed, true ) ? $font : 'system';
+/**
+ * Add tape class to custom navigation items.
+ */
+function grunge_nav_menu_css_class( $classes, $item, $args, $depth ) {
+	static $nav_count = 0;
+	$nav_count++;
+	$mod_index = ( ( $nav_count - 1 ) % 4 ) + 1;
+	$classes[] = 'tape-nav__item';
+	$classes[] = 'tape-nav__item--' . $mod_index;
+	return $classes;
 }
+add_filter( 'nav_menu_css_class', 'grunge_nav_menu_css_class', 10, 4 );
 
-/** Add visual settings to Appearance > Customize. */
+/**
+ * Register Customizer options.
+ */
 function grunge_customize_register( $wp_customize ) {
+	// Section: Feedback Magazine Settings
+	$wp_customize->add_section( 'grunge_feedback_section', array(
+		'title'       => __( 'Feedback Magazine Settings', 'grunge' ),
+		'description' => __( 'Manage content displayed across the zine templates.', 'grunge' ),
+		'priority'    => 30,
+	) );
+
+	// Homepage Intro Title
+	$wp_customize->add_setting( 'grunge_intro_title', array(
+		'default'           => "WHAT'S FEEDBACK",
+		'sanitize_callback' => 'sanitize_text_field',
+		'transport'         => 'refresh',
+	) );
+	$wp_customize->add_control( 'grunge_intro_title', array(
+		'label'   => __( 'Homepage Intro Heading', 'grunge' ),
+		'section' => 'grunge_feedback_section',
+		'type'    => 'text',
+	) );
+
+	// Contact Email
+	$wp_customize->add_setting( 'grunge_contact_email', array(
+		'default'           => 'inquiry@feedbackmag.net',
+		'sanitize_callback' => 'sanitize_email',
+		'transport'         => 'refresh',
+	) );
+	$wp_customize->add_control( 'grunge_contact_email', array(
+		'label'   => __( 'Contact Email (For Business)', 'grunge' ),
+		'section' => 'grunge_feedback_section',
+		'type'    => 'email',
+	) );
+
+	// Instagram URL
+	$wp_customize->add_setting( 'grunge_instagram_url', array(
+		'default'           => 'https://instagram.com/feedbackmag',
+		'sanitize_callback' => 'esc_url_raw',
+		'transport'         => 'refresh',
+	) );
+	$wp_customize->add_control( 'grunge_instagram_url', array(
+		'label'   => __( 'Instagram Link', 'grunge' ),
+		'section' => 'grunge_feedback_section',
+		'type'    => 'url',
+	) );
+
+	// GryphLife / Student Life Org Name
+	$wp_customize->add_setting( 'grunge_gryphlife_name', array(
+		'default'           => 'Feedback Magazine',
+		'sanitize_callback' => 'sanitize_text_field',
+		'transport'         => 'refresh',
+	) );
+	$wp_customize->add_control( 'grunge_gryphlife_name', array(
+		'label'   => __( 'GryphLife / Org Name', 'grunge' ),
+		'section' => 'grunge_feedback_section',
+		'type'    => 'text',
+	) );
+
+	// Design Section: Colors
 	$wp_customize->add_section( 'grunge_design', array(
-		'title'       => __( 'Theme Design', 'grunge' ),
-		'description' => __( 'Choose the site colors and typography.', 'grunge' ),
+		'title'       => __( 'Theme Design & Colors', 'grunge' ),
+		'description' => __( 'Adjust the zine color palette.', 'grunge' ),
 		'priority'    => 35,
 	) );
 
 	$colors = array(
 		'grunge_text_color'    => array( __( 'Text Color', 'grunge' ), '#f4f1e9' ),
-		'grunge_accent_color'  => array( __( 'Accent and Link Color', 'grunge' ), '#d6d2ca' ),
-		'grunge_muted_color'   => array( __( 'Muted Text Color', 'grunge' ), '#a7a39b' ),
-		'grunge_surface_color' => array( __( 'Card and Surface Color', 'grunge' ), '#222222' ),
+		'grunge_accent_color'  => array( __( 'Accent / Border Line Color', 'grunge' ), '#ffffff' ),
+		'grunge_surface_color' => array( __( 'Surface / Dark Card Color', 'grunge' ), '#121212' ),
 	);
 
 	foreach ( $colors as $setting => $details ) {
@@ -113,44 +216,5 @@ function grunge_customize_register( $wp_customize ) {
 			'section' => 'grunge_design',
 		) ) );
 	}
-
-	$font_choices = array(
-		'system' => __( 'System Sans Serif', 'grunge' ),
-		'sans'   => __( 'Arial (Sans Serif)', 'grunge' ),
-		'serif'  => __( 'Georgia (Serif)', 'grunge' ),
-		'mono'   => __( 'Monospace', 'grunge' ),
-	);
-
-	foreach ( array(
-		'grunge_body_font'    => __( 'Body Font', 'grunge' ),
-		'grunge_heading_font' => __( 'Heading Font', 'grunge' ),
-	) as $setting => $label ) {
-		$wp_customize->add_setting( $setting, array(
-			'default'           => 'system',
-			'sanitize_callback' => 'grunge_sanitize_font',
-			'transport'         => 'refresh',
-		) );
-		$wp_customize->add_control( $setting, array(
-			'label'   => $label,
-			'section' => 'grunge_design',
-			'type'    => 'select',
-			'choices' => $font_choices,
-		) );
-	}
-
-	$wp_customize->add_setting( 'grunge_font_size', array(
-		'default'           => 16,
-		'sanitize_callback' => function ( $size ) {
-			return min( 22, max( 14, absint( $size ) ) );
-		},
-		'transport'         => 'refresh',
-	) );
-	$wp_customize->add_control( 'grunge_font_size', array(
-		'label'       => __( 'Body Font Size (px)', 'grunge' ),
-		'description' => __( 'Choose a size from 14 to 22 pixels.', 'grunge' ),
-		'section'     => 'grunge_design',
-		'type'        => 'number',
-		'input_attrs' => array( 'min' => 14, 'max' => 22, 'step' => 1 ),
-	) );
 }
 add_action( 'customize_register', 'grunge_customize_register' );
