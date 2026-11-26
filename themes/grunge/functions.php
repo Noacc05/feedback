@@ -17,6 +17,7 @@ function grunge_setup() {
 add_action( 'after_setup_theme', 'grunge_setup' );
 
 function grunge_enqueue_assets() {
+	wp_enqueue_style( 'grunge-display-font', 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:opsz,wght@10..72,700;10..72,900&display=swap', array(), null );
 	wp_enqueue_style( 'grunge-style', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
 }
 add_action( 'wp_enqueue_scripts', 'grunge_enqueue_assets' );

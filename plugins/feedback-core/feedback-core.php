@@ -101,9 +101,9 @@ function feedback_core_register_content_types() {
 add_action( 'init', 'feedback_core_register_content_types' );
 
 function feedback_core_add_editorial_meta_boxes() {
-	add_meta_box( 'feedback-issue-pdf', __( 'Issue PDF', 'feedback-core' ), 'feedback_core_issue_pdf_field', 'feedback_issue', 'side' );
-	add_meta_box( 'feedback-release-date', __( 'Release Date', 'feedback-core' ), 'feedback_core_release_date_field', 'feedback_release', 'side' );
-	add_meta_box( 'feedback-team-pronouns', __( 'Pronouns', 'feedback-core' ), 'feedback_core_team_pronouns_field', 'feedback_team_member', 'side' );
+	add_meta_box( 'feedback-issue-pdf', __( 'Issue PDF', 'feedback-core' ), 'feedback_core_issue_pdf_field', 'feedback_issue', 'normal', 'high' );
+	add_meta_box( 'feedback-release-date', __( 'Release Date', 'feedback-core' ), 'feedback_core_release_date_field', 'feedback_release', 'normal', 'high' );
+	add_meta_box( 'feedback-team-pronouns', __( 'Pronouns', 'feedback-core' ), 'feedback_core_team_pronouns_field', 'feedback_team_member', 'normal', 'high' );
 }
 add_action( 'add_meta_boxes', 'feedback_core_add_editorial_meta_boxes' );
 
