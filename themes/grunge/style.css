@@ -179,9 +179,6 @@ a:hover { color: var(--tone-4); }
 .contact-copy a { color: var(--paper); }
 .site-footer { width: min(1380px, calc(100% - 2rem)); margin: 0 auto; padding: 1.5rem 0; border-top: 2px solid var(--line); color: var(--muted); font-size: .78rem; }
 .site-main--home, .site-main--archive, .site-main--schedule, .site-main--team { width: min(1380px, calc(100% - 2rem)); max-width: 1380px; padding: clamp(2.2rem, 5vw, 4.2rem) 0; }
-.elementor-page .site-main { width: 100%; max-width: none; padding: 0; }
-.elementor-page .entry-content { max-width: none; }
-body.elementor-template-canvas { background: transparent; color: var(--ink); }
 .screen-reader-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 @media (max-width: 1000px) {

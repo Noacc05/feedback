@@ -10,7 +10,6 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<?php if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'header' ) ) : ?>
 	<header class="site-header" <?php if ( get_header_image() ) : ?>style="--header-image: url('<?php echo esc_url( get_header_image() ); ?>')"<?php endif; ?>>
 		<div class="site-header__inner">
 			<div class="site-brand">
@@ -22,4 +21,3 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 			<?php if ( has_nav_menu( 'primary' ) ) : ?><nav class="site-nav" aria-label="<?php esc_attr_e( 'Primary menu', 'grunge' ); ?>"><?php wp_nav_menu( array( 'theme_location' => 'primary', 'menu_class' => 'site-nav__list', 'container' => false ) ); ?></nav><?php endif; ?>
 		</div>
 	</header>
-<?php endif; ?>
