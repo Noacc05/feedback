@@ -12,42 +12,207 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: grunge
 */
 :root {
-	color-scheme: dark;
-	/* Five reusable tones, from deepest ink to warm paper. */
 	--tone-1: #111111;
 	--tone-2: #333333;
 	--tone-3: #777777;
 	--tone-4: #d6d2ca;
 	--tone-5: #f4f1e9;
 	--ink: var(--tone-1);
-	--paper: var(--tone-5);
-	--muted: var(--tone-3);
+	--paper: var(--grunge-text, var(--tone-5));
+	--muted: var(--grunge-muted, var(--tone-3));
 	--rule: var(--tone-2);
+	--accent: var(--grunge-accent, var(--tone-4));
+	--surface: var(--grunge-surface, #222222);
+	--body-font: var(--grunge-body-font, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+	--heading-font: var(--grunge-heading-font, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+	--base-font-size: var(--grunge-font-size, 16px);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background-color: var(--tone-1);
+	color: var(--paper);
+	font-family: var(--body-font);
+	font-size: var(--base-font-size);
+	line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--heading-font);
+	line-height: 1.2;
+}
+
+a {
+	color: var(--accent);
+}
+
+a:hover,
+a:focus {
+	color: var(--paper);
+}
+
+.site-header,
+.site-footer {
+	padding: 1rem clamp(1rem, 4vw, 3rem);
+	background: var(--surface);
+}
+
+.site-header {
+	border-bottom: 1px solid var(--rule);
+}
+
+.site-footer {
+	border-top: 1px solid var(--rule);
+}
+
+.site-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+}
+
+.site-title {
+	font-family: var(--heading-font);
+	font-size: 1.35rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.custom-logo-link,
+.custom-logo {
+	display: block;
+}
+
+.custom-logo {
+	width: auto;
+	max-height: 5rem;
+}
+
+.site-nav ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.site-nav a {
+	display: inline-block;
+	padding-block: 0.35rem;
+	text-decoration: none;
+}
+
+.site-main {
+	width: min(72rem, calc(100% - 2rem));
+	margin-inline: auto;
+	padding-block: clamp(2rem, 5vw, 5rem);
+}
+
+.site-main img {
+	max-width: 100%;
+	height: auto;
+}
+
+.entry-title,
+.page-title {
+	margin-top: 0;
+}
+
+.entry-meta,
+.post-meta,
+.widget li,
+.site-footer {
+	color: var(--muted);
+}
+
+.entry-content > * + *,
+.page-content > * + * {
+	margin-top: 1.25em;
 }
 
 .content-row {
-  display: flex;
-  gap: 2rem;
-  align-items: flex-start;
+	display: flex;
+	gap: 2rem;
+	align-items: flex-start;
 }
 
 .content-main {
-  flex: 2;
-  min-width: 0;
+	flex: 2;
+	min-width: 0;
 }
 
 .content-aside {
-  flex: 1;
+	flex: 1;
 }
 
 .card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 1.25rem;
+}
+
+.card,
+.content-card {
+	padding: 1.25rem;
+	background: var(--surface);
+	border: 1px solid var(--rule);
+}
+
+button,
+input[type="button"],
+input[type="submit"],
+.wp-block-button__link {
+	padding: 0.65em 1em;
+	border: 1px solid var(--accent);
+	border-radius: 0;
+	background: var(--accent);
+	color: var(--ink);
+	font: inherit;
+	cursor: pointer;
+}
+
+input,
+textarea,
+select {
+	max-width: 100%;
+	padding: 0.5em;
+	border: 1px solid var(--muted);
+	background: var(--surface);
+	color: var(--paper);
+	font: inherit;
+}
+
+.footer-widgets {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+	gap: 1.5rem;
+	margin-bottom: 1.5rem;
+}
+
+.widget-title {
+	color: var(--paper);
+	font-size: 1.1rem;
 }
 
 @media (max-width: 700px) {
-  .content-row {
-    flex-direction: column;
-  }
+	.content-row,
+	.site-header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.content-aside {
+		width: 100%;
+	}
 }
