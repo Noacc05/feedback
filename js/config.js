@@ -1,0 +1,1 @@
+export const API = 'https://cms.feedbackmag.net/wp-json/wp/v2';
