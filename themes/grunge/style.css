@@ -11,3 +11,43 @@ License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: grunge
 */
+:root {
+	color-scheme: dark;
+	/* Five reusable tones, from deepest ink to warm paper. */
+	--tone-1: #111111;
+	--tone-2: #333333;
+	--tone-3: #777777;
+	--tone-4: #d6d2ca;
+	--tone-5: #f4f1e9;
+	--ink: var(--tone-1);
+	--paper: var(--tone-5);
+	--muted: var(--tone-3);
+	--rule: var(--tone-2);
+}
+
+.content-row {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.content-main {
+  flex: 2;
+  min-width: 0;
+}
+
+.content-aside {
+  flex: 1;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 700px) {
+  .content-row {
+    flex-direction: column;
+  }
+}
