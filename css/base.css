@@ -1,9 +1,12 @@
+@font-face { font-family: 'Anton'; src: url('../assets/fonts/anton-latin-400-normal.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+:root { --page-color: #262625; --page-grain: url('../assets/website-bg.jpg'); --cream: #f1eee6; --display: 'Anton', 'League Gothic', Impact, 'Arial Narrow', sans-serif; }
 * { box-sizing: border-box; }
 html { min-width: 320px; scroll-behavior: smooth; }
 body {
   margin: 0;
-  color: #f1eee6;
-  background: #171615 url('../assets/paper-texture.png') repeat;
+  color: var(--cream);
+  background: var(--page-color) var(--page-grain) center / cover fixed;
+  background-blend-mode: multiply;
   font-family: 'Courier New', Courier, monospace;
   font-size: 16px;
 }

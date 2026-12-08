@@ -6,7 +6,7 @@ try {
   const { data } = await get('events', { per_page: 100 });
   const events = data.filter(event => event.acf?.event_datetime).sort((a, b) => new Date(a.acf.event_datetime) - new Date(b.acf.event_datetime));
   let month = new Date(); month = new Date(month.getFullYear(), month.getMonth(), 1);
-  root.innerHTML = `<div class="calendar"><div class="calendar-controls"><button type="button" id="month-prev" aria-label="Previous month">‹</button><h2 id="month-name"></h2><button type="button" id="month-next" aria-label="Next month">›</button></div><div id="calendar-grid" class="calendar-grid"></div></div><section class="schedule-events"><h2 class="page-title">Events</h2><div id="event-list" class="grid"></div></section>`;
+  root.innerHTML = `<div class="calendar"><div class="calendar-controls"><button type="button" id="month-prev" aria-label="Previous month"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M22 2 4 20l18 18z"/></svg></button><h2 id="month-name"></h2><button type="button" id="month-next" aria-label="Next month"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M2 2l18 18L2 38z"/></svg></button></div><div id="calendar-grid" class="calendar-grid"></div></div><section class="schedule-events"><h2 class="page-title">Events</h2><div id="event-list" class="grid"></div></section>`;
   const drawMonth = () => {
     const year = month.getFullYear(), monthIndex = month.getMonth();
     document.querySelector('#month-name').textContent = month.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
