@@ -16,7 +16,7 @@
 .navbar { position: absolute; z-index: 3; top: 36%; left: 19%; right: 1.5%; }
 .nav-links {
   display: flex; justify-content: space-between; align-items: center; gap: 14px; list-style: none; margin: 0; padding: 0;
-  transform: rotate(var(--slope, 4.7deg)); transform-origin: 0 0;
+  transform: rotate(var(--slope, 8deg)); transform-origin: 0 0;
 }
 .nav-links li:nth-child(1) { transform: rotate(-1deg); }
 .nav-links li:nth-child(2) { transform: rotate(.5deg); }
