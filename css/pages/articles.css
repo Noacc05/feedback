@@ -1,0 +1,56 @@
+/* Article feed */
+.article-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+.article-card { display: flow-root; padding: 14px 0 0; border-top: 1px solid #aaa49b; }
+.article-card h2 { margin: 0 0 8px; font-size: 1.5rem; line-height: 1.1; text-transform: none; }
+.article-card h2 a { text-decoration: none; }
+.article-card:has(a:hover) h2 a, .article-card h2 a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.article-card p { margin: 0; line-height: 1.35; }
+.article-card .byline { margin: 8px 0 12px; font-size: .85rem; }
+.card-image { float: right; width: 42%; margin: 0 0 8px 16px; }
+.card-image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.card-image:hover img { filter: brightness(.82); }
+
+/* Article detail */
+.article-detail { max-width: 900px; }
+.article-detail .byline { margin: 10px 0 24px; line-height: 1.4; }
+.article-detail .article-image { display: block; max-width: 100%; max-height: min(80vh, 720px); margin: 0 0 28px; }
+.article-detail > .back-button { margin: 24px 0 0; }
+
+/* WordPress content: only the site's own CSS is loaded, so common blocks are laid out here */
+.content { display: flow-root; max-width: 68ch; line-height: 1.6; }
+.content > :first-child { margin-top: 0; }
+.content :is(h1, h2, h3, h4) { margin: 1.6em 0 .5em; font-family: var(--display); font-weight: 400; line-height: 1.1; text-transform: uppercase; }
+.content h1 { font-size: 2rem; }
+.content :is(img, video, iframe, embed, object, figure, .wp-caption) { max-width: 100%; }
+.content :is(img, video) { height: auto; }
+.content figure, .content .wp-caption { margin: 28px 0; }
+.content figure :is(img, video) { display: block; }
+.content :is(figcaption, .wp-caption-text) { margin: 8px 0 0; font-size: .85rem; line-height: 1.4; }
+.content blockquote { margin: 28px 0; padding: 0 0 0 18px; border-left: 2px solid #eee9dd; }
+.content blockquote > :first-child { margin-top: 0; }
+.content blockquote > :last-child { margin-bottom: 0; }
+.content :is(ul, ol) { padding-left: 1.6em; }
+.content li + li { margin-top: .4em; }
+.content pre { max-width: 100%; padding: 12px; overflow-x: auto; border: 1px solid #aaa49b; font: inherit; font-size: .9rem; }
+.content table { border-collapse: collapse; }
+.content :is(th, td) { padding: 8px 10px; border: 1px solid #aaa49b; text-align: left; vertical-align: top; }
+.content .wp-block-table { overflow-x: auto; }
+.content table:not(.wp-block-table > table) { display: block; max-width: 100%; overflow-x: auto; }
+.content hr { margin: 28px 0; border: 0; border-top: 1px solid #aaa49b; }
+.content iframe { border: 0; }
+.content :is(.is-type-video iframe, iframe[src*='youtube'], iframe[src*='vimeo']) { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.content .aligncenter { display: block; margin-inline: auto; }
+.content :is(.wp-block-columns, .wp-block-gallery) { display: flex; flex-wrap: wrap; gap: 16px; }
+.content :is(.wp-block-column, .wp-block-gallery > figure) { flex: 1 1 200px; min-width: 0; margin: 0; }
+
+@media (min-width: 561px) {
+  .content .wp-block-columns { flex-wrap: nowrap; }
+  .content .alignleft { float: left; max-width: 50%; margin: 6px 24px 16px 0; }
+  .content .alignright { float: right; max-width: 50%; margin: 6px 0 16px 24px; }
+}
+@media (max-width: 760px) {
+  .article-feed { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .content .wp-block-column { flex-basis: 100% !important; }
+}

@@ -13,3 +13,39 @@ export async function get(path, params = {}) {
 
 export const image = (post) =>
   post._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? '';
+
+const first = value => (Array.isArray(value) ? value[0] : value);
+
+/** Post/attachment ID from any ACF shape (ID, "ID", {ID|id}, or an array of those); null when empty. */
+export const acfId = (value) => {
+  const item = first(value);
+  const id = item && typeof item === 'object' ? item.ID ?? item.id : item;
+  return /^[1-9]\d*$/.test(id) ? Number(id) : null;
+};
+
+const httpUrl = (value) => {
+  if (typeof value !== 'string') return '';
+  try {
+    const url = new URL(value.trim());
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+  } catch { return ''; }
+};
+
+/**
+ * http(s) URL of an ACF file field, whichever shape it has (URL, media ID, object or array).
+ * Resolves to '' when the field is empty, unsafe, or its media item cannot be loaded; never rejects.
+ */
+export async function fileUrl(value) {
+  const item = first(value);
+  const direct = httpUrl(item && typeof item === 'object' ? item.url ?? item.source_url : item);
+  if (direct) return direct;
+  const id = acfId(item);
+  if (!id) return '';
+  try {
+    const { data } = await get(`media/${id}`);
+    return httpUrl(data.source_url);
+  } catch (error) {
+    console.error(`Could not load media ${id}.`, error);
+    return '';
+  }
+}

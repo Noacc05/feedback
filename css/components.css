@@ -1,6 +1,3 @@
-.home-columns { display: grid; grid-template-columns: 1.22fr 1fr .66fr; gap: 22px; }
-.home-columns h2 { margin: 0 0 8px; font-size: clamp(2.2rem, 4vw, 3.5rem); line-height: .95; }
-.home-intro p { margin: 0 0 18px; line-height: 1.12; }
 .placeholder {
   position: relative;
   display: grid;
@@ -16,79 +13,5 @@
 .placeholder::before { transform: rotate(32deg); }
 .placeholder::after { transform: rotate(-32deg); }
 .placeholder span { z-index: 1; padding: 6px 9px; background: #171615cc; }
-.carousel-placeholder { min-height: 270px; margin-top: 28px; font-size: clamp(1.2rem, 3vw, 2rem); }
-.new-issue { text-align: center; }
-.new-issue .placeholder { aspect-ratio: .72; min-height: 250px; }
-.new-issue > img { display: block; width: 100%; aspect-ratio: .72; min-height: 250px; object-fit: cover; }
-.new-issue h3 { margin: 8px 0 0; font-size: 1.5rem; }
-.new-issue p { margin: 4px 0; }
-.event-list { list-style: none; margin: 0; padding: 0; }
-.event-list li { padding: 12px 0; border-bottom: 1px solid #a9a49c; line-height: 1.15; }
-.event-list a { text-decoration: none; }
-.event-list strong, .event-date { display: block; }
-.event-date { margin-top: 5px; color: #d0cbc1; font-size: .88rem; }
-.article-feed { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; max-height: 560px; overflow: auto; }
-.article-card { min-height: 180px; padding: 12px; }
-.article-card h2 { margin: 0 0 8px; font: 400 1.35rem/1.05 var(--display); text-transform: none; }
-.article-card h2 a { text-decoration: none; }
-.article-card p { margin: 0; line-height: 1.05; }
-.article-card .byline { margin: 8px 0; font-size: .78rem; }
-.article-card .placeholder { float: right; width: 42%; min-height: 108px; margin: 0 0 8px 10px; }
-.article-card > img { float: right; width: 42%; height: 118px; margin: 0 0 8px 10px; object-fit: cover; }
-.search-row { display: flex; align-items: baseline; gap: 8px; margin: 4px 0 26px; font-size: 1.2rem; }
-.search-row input { width: min(40vw, 260px); border: 0; border-bottom: 1px solid #eee9dd; border-radius: 0; padding: 4px; color: inherit; background: transparent; font: inherit; }
-.issue-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 30px; }
-.issue-card { text-align: center; }
-.issue-card .placeholder { aspect-ratio: .7; min-height: 240px; margin-bottom: 4px; }
-.issue-card > img { display: block; width: 100%; aspect-ratio: .7; object-fit: cover; }
-.issue-card h2 { margin: 6px 0 0; font-size: 1.3rem; }
-.issue-card p { margin: 2px 0; }
-.issue-card .download { display: inline-block; margin-top: 8px; font: 700 .85rem Arial, sans-serif; }
-.calendar { width: min(100%, 760px); margin: 12px auto; text-align: center; }
-.calendar-controls { display: flex; align-items: center; justify-content: center; gap: 34px; }
-.calendar-controls button { padding: 10px 18px; border: 0; background: transparent; line-height: 0; cursor: pointer; }
-.calendar-controls button svg { display: block; width: 34px; height: 56px; fill: #eee9dd; }
-.calendar-controls button:hover { opacity: .7; }
-.calendar h2 { margin: 0; font: 400 clamp(2rem, 4vw, 3.2rem) var(--display); }
-.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-.calendar-cell { min-height: 56px; padding: 10px 4px; display: grid; place-items: center; }
-.calendar-cell.weekday { min-height: auto; font: 400 1.3rem var(--display); letter-spacing: .03em; }
-.calendar-cell.has-event { border: 1px solid #f1eee6; border-radius: 50%; }
-.calendar-cell a { display: grid; place-items: center; width: 100%; height: 100%; text-decoration: none; }
-.schedule-events { max-width: 900px; margin: 40px auto 0; }
-.event-entry h3 { margin: 0; font-size: 1.6rem; }
-.event-entry .event-date { margin-bottom: 8px; }
-.team-contact { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 26px; }
-.team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
-.team-card { min-width: 0; }
-.team-card .placeholder { aspect-ratio: 1; min-height: 150px; width: min(100%, 250px); margin: 0 auto 10px; border-radius: 50%; }
-.team-card > img { display: block; aspect-ratio: 1; width: min(100%, 250px); margin: 0 auto 10px; border-radius: 50%; object-fit: cover; }
-.team-card h3 { margin: 4px 0 0; font: 1rem 'Courier New', monospace; }
-.team-card .position { min-height: 2.2em; margin: 2px 0 14px; }
-.team-card .bio { padding-top: 10px; border-top: 1px solid #aaa49b; }
-.contact-panel h2 { margin: 0; font-size: 3.5rem; line-height: .9; }
-.contact-panel p { margin: 8px 0 18px; }
-.contact-panel strong { display: block; }
-.empty-state { padding: 24px; opacity: .8; }
-.article-detail { max-width: 900px; }
-.article-detail > img { display: block; width: 100%; max-height: 560px; margin: 16px 0 24px; object-fit: cover; }
-.article-detail .byline { margin: 10px 0 24px; }
-.article-detail .content { line-height: 1.5; }
-.article-detail .content img { height: auto; }
-@media (max-width: 850px) {
-  .home-columns { grid-template-columns: 1fr 1fr; }
-  .new-issue { grid-column: 1 / -1; max-width: 300px; justify-self: center; }
-  .issue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .team-contact { grid-template-columns: 1fr; }
-  .contact-panel { border-top: 2px solid #eee9dd; border-left: 0; padding: 20px 0 0; }
-}
-@media (max-width: 560px) {
-  .home-columns { grid-template-columns: 1fr; }
-  .new-issue { grid-column: auto; }
-  .article-feed { grid-template-columns: 1fr; }
-  .issue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .team-grid { grid-template-columns: 1fr; }
-  .team-card { max-width: 320px; margin: auto; }
-  .calendar-cell { min-height: 42px; padding: 4px 0; }
-}
-.contact-logo { display: block; width: min(100%, 210px); margin: 22px 0 0; }
+.event-date { display: block; margin-top: 5px; color: #d0cbc1; font-size: .88rem; }
+.empty-state { grid-column: 1 / -1; padding: 24px 0; opacity: .8; }
