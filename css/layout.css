@@ -1,5 +1,5 @@
 /* Header: sized by aspect ratio so the baked tear image + photo mask always line up */
-.site-header { position: relative; width: 100%; aspect-ratio: 1456 / 340; overflow: hidden; }
+.site-header { position: relative; width: 100%; aspect-ratio: 1456 / 340; overflow-x: clip; }
 .header-image-slot {
   position: absolute; inset: 0;
   -webkit-mask: url('../assets/header_mask.png') 0 0 / 100% 100% no-repeat;
@@ -27,8 +27,11 @@
   background: url('../assets/button_bg.png') center / 100% 100% no-repeat;
   font: 400 clamp(1.05rem, 2.1vw, 2rem)/1 var(--display); letter-spacing: .01em;
 }
-.nav-links a:hover, .nav-links a[aria-current='page'], .back-button:hover { filter: brightness(.82); }
-.back-button { display: inline-block; margin: 0 0 18px; padding: 10px 22px; font-size: 1.25rem; transform: rotate(-1.5deg); }
+.nav-links a:hover, .nav-links a[aria-current], .back-button:hover { filter: brightness(.82); }
+/* Back link: text always names the destination, e.g. "← All Articles" */
+.back-button { display: inline-block; min-height: 52px; max-width: 100%; margin: 4px 0 26px; padding: 14px 34px; font-size: 1.6rem; line-height: 24px; white-space: normal; transform: rotate(-1.5deg); transform-origin: 0 50%; }
+.back-button:hover, .back-button:focus-visible { transform: rotate(0deg); }
+.back-button:focus-visible { outline-width: 3px; }
 .page-shell { position: relative; z-index: 2; width: min(100% - 48px, 1480px); margin: 14px auto 0; padding: 0 0 40px; }
 .page-title, h1, h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; }
 .page-title, h1 { margin: 0 0 16px; font-size: clamp(2.5rem, 5.2vw, 4.3rem); line-height: .95; }
@@ -38,13 +41,25 @@
 .grid { display: grid; gap: 18px; }
 .page-footer { padding: 28px 0 10px; border-top: 1px solid #aaa49b; font-size: .8rem; }
 @media (max-width: 760px) {
-  .site-header { aspect-ratio: auto; height: 270px; }
-  .header-image-slot { -webkit-mask-size: auto 100%; mask-size: auto 100%; -webkit-mask-position: 45% 0; mask-position: 45% 0; }
-  .tear-edge { background-size: auto 100%; background-position: 45% 0; }
-  .navbar { top: 68px; left: 3%; right: 3%; }
-  .nav-links { justify-content: center; flex-wrap: wrap; gap: 10px 14px; transform: rotate(3deg); transform-origin: 50% 0; }
-  .nav-links a { padding: 10px 16px; font-size: clamp(1rem, 4vw, 1.4rem); }
-  .page-shell { width: min(100% - 32px, 650px); }
+  /* Photo strip on top, nav in normal flow below. The photo mask and tear image share --tear, so they always line up. */
+  .site-header { --strip: 148px; --tear: 0 100% / 100% 110px no-repeat; aspect-ratio: auto; padding-top: 126px; }
+  .header-image-slot, .tear-edge { bottom: auto; height: var(--strip); }
+  .header-image-slot {
+    -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% 60px no-repeat, url('../assets/header_mask.png') var(--tear);
+            mask: linear-gradient(#000, #000) 0 0 / 100% 60px no-repeat, url('../assets/header_mask.png') var(--tear);
+  }
+  .header-image-slot::after { inset: 60px 0 auto; line-height: 14px; }
+  .tear-edge { background: url('../assets/header_tear.png') var(--tear); }
+  .navbar { position: relative; inset: auto; width: min(100% - 32px, 650px); margin: 0 auto; }
+  .nav-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; transform: none; }
+  .nav-links a { display: grid; place-items: center; min-height: 58px; padding: 4px; font-size: clamp(1.2rem, 5.7vw, 1.75rem); }
+  .nav-links a[aria-current] { filter: brightness(.7); text-decoration: underline 3px; text-underline-offset: 5px; }
+  .nav-links a:focus-visible { outline-width: 3px; outline-offset: 1px; }
+  .page-shell { width: min(100% - 32px, 650px); margin-top: 24px; }
   .content-columns { grid-template-columns: 1fr; }
   .column-divider { border-left: 0; border-top: 2px solid #eee9dd; padding: 18px 0 0; }
+}
+@media (min-width: 561px) and (max-width: 760px) {
+  .nav-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .nav-links a { font-size: clamp(1.1rem, 3.2vw, 1.35rem); }
 }

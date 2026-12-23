@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Feedback Magazine</title>
-  <link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css">
+  <title>Feedback Magazine</title><meta name="description" content="Feedback Magazine: read articles, browse the issue archive, see upcoming events and meet the team."><link rel="icon" type="image/png" href="assets/feedback_logo.png">
+  <link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages/home.css">
   <script type="module" src="js/nav.js"></script><script type="module" src="js/pages/home.js"></script>
 </head>
-<body>
+<body><a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <!-- Replace this slot with the magazine's header/banner photo. -->
     <div class="header-image-slot" aria-label="Header photo placeholder"></div><div class="tear-edge" aria-hidden="true"></div>
@@ -15,12 +15,12 @@
       <li><a href="articles.html">Read Articles</a></li><li><a href="issues.html">Issue Archive</a></li><li><a href="events.html">Schedule</a></li><li><a href="contact.html">Team/Contact</a></li>
     </ul></nav>
   </header>
-  <main class="page-shell"><div class="home-columns">
-    <section class="home-intro"><h1>What's Feedback</h1><div id="about-copy"><p class="empty-state">Add the magazine description to the WordPress Home page.</p></div>
+  <main id="main" tabindex="-1" class="page-shell"><div class="home-columns">
+    <section class="home-intro"><h1>What's Feedback</h1><div id="about-copy"><p class="home-status">Loading…</p></div>
       <!-- Replace this X-box with the rotating editorial photo carousel. -->
       <div class="placeholder carousel-placeholder" aria-label="Photo carousel placeholder"><span>ROTATING PHOTO<br>CAROUSEL</span></div>
     </section>
-    <section class="column-divider"><h2>Upcoming</h2><ul class="event-list" id="home-events"><li class="empty-state">Loading events…</li></ul></section>
-    <section class="column-divider new-issue" id="new-issue"><h2 class="sr-only">New issue</h2><div class="placeholder"><span>ISSUE COVER<br>IMAGE</span></div><h3>New Issue</h3><p>Loading…</p></section>
+    <section class="column-divider"><h2>Upcoming</h2><ul class="event-list" id="home-events"><li class="home-status">Loading…</li></ul></section>
+    <section class="column-divider new-issue"><h2>New Issue</h2><div id="new-issue"><div class="placeholder"><span>Loading…</span></div></div></section>
   </div></main>
 </body></html>
