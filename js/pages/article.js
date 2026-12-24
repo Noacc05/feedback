@@ -1,4 +1,4 @@
-import { get, image, acfId } from '../api.js';
+import { get, getIssues, image, acfId } from '../api.js';
 import { escapeHtml, plainText, dateLabel, imageMarkup, showMessage } from '../render.js';
 
 const root = document.querySelector('#article');
@@ -9,9 +9,9 @@ async function linkIssue(value) {
   const id = acfId(value);
   if (!id) return;
   try {
-    const { data: [issue] } = await get('issues', { include: id });
+    const { data: [issue] } = await getIssues({ include: id });
     if (!issue) return;
-    const number = issue.acf?.issue_number;
+    const number = issue.acf?.issue_no;
     const label = number ? `Issue FB#${number}` : plainText(issue.title?.rendered) || 'Related issue';
     const byline = root.querySelector('.byline');
     byline.insertAdjacentHTML('beforeend', `${byline.textContent ? ' · ' : ''}<a href="issue.html?slug=${encodeURIComponent(issue.slug)}">${escapeHtml(label)}</a>`);

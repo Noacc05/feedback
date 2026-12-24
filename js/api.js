@@ -11,6 +11,13 @@ export async function get(path, params = {}) {
   };
 }
 
+/**
+ * Issues with ACF fields formatted as set in WordPress ("File URL" gives the PDF's address directly).
+ * By default ACF's REST output has only the file's ID, and WordPress will not look that ID up for visitors
+ * when the file was uploaded to a draft or trashed post.
+ */
+export const getIssues = (params = {}) => get('issues', { acf_format: 'standard', ...params });
+
 export const image = (post) =>
   post._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? '';
 

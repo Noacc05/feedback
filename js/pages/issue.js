@@ -1,4 +1,4 @@
-import { get, image, acfId, fileUrl } from '../api.js';
+import { getIssues, image, acfId, fileUrl } from '../api.js';
 import { escapeHtml, dateLabel, imageMarkup, plainText, showMessage } from '../render.js';
 
 const VENDOR = new URL('../vendor/pdfjs/', import.meta.url);
@@ -239,11 +239,11 @@ async function showReader(container, issue, url, title) {
 
 if (!slug) showMessage(root, 'Issue not found', 'This link does not say which issue to open. Choose an issue from the Issue Archive.');
 else try {
-  const { data } = await get('issues', { slug, _embed: 1 });
+  const { data } = await getIssues({ slug, _embed: 1 });
   const issue = data[0];
   if (!issue) showMessage(root, 'Issue not found', 'This issue could not be found. Choose another from the Issue Archive.');
   else {
-    const number = issue.acf?.issue_number;
+    const number = issue.acf?.issue_no;
     const name = number ? `FB#${number}` : '';
     const title = plainText(issue.title?.rendered) || name || 'Issue';
     document.title = `${title} | Feedback Magazine`;
