@@ -1,5 +1,5 @@
-import { getIssues, image } from '../api.js';
-import { escapeHtml, dateLabel, imageMarkup, plainText, showError } from '../render.js';
+import { getAllIssues, image } from '../api.js';
+import { escapeHtml, dateLabel, imageMarkup, parseDate, plainText, showError } from '../render.js';
 
 const grid = document.querySelector('#issues');
 const status = document.querySelector('#issue-status');
@@ -9,28 +9,43 @@ const field = search.closest('.search-field');
 // "Zoë’s “Loud” Issue" -> ['zoes', 'loud', 'issue']
 const words = text => text.normalize('NFD').replace(/[\p{M}'’]/gu, '').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 
-/** Every word typed must match: "FB#12" and "#12" by issue number, 1-2 digits exactly, anything else by prefix. */
+/**
+ * Every word typed must match: "FB#12", "FB-12" and "#12" by issue number, 1-2 digits exactly, anything else by prefix.
+ * 1-2 digits only mean the day of the month next to that month's name ("Aug 15").
+ */
 const matcher = (query) => {
   const numbers = [];
-  const terms = words(query.replace(/(?:\bfb\s*#?|#)\s*0*(\d+)/gi, (_, number) => { numbers.push(number); return ' '; }));
-  return ({ number, text }) => numbers.every(wanted => wanted === number)
-    && terms.every(term => text.some(word => (/^\d{1,2}$/.test(term) ? word === term : word.startsWith(term))));
+  const terms = words(query.replace(/(?:\bfb[\s-]*#?|#)\s*0*(\d+)/gi, (_, number) => { numbers.push(number); return ' '; }));
+  return ({ number, text, months, day }) => {
+    const dated = terms.some(term => term.length > 2 && months.some(month => month.startsWith(term)));
+    return numbers.every(wanted => wanted === number)
+      && terms.every(term => (/^\d{1,2}$/.test(term)
+        ? text.includes(term) || (dated && day === term)
+        : [...text, ...months].some(word => word.startsWith(term))));
+  };
 };
 
 const filter = (entries) => {
-  const matches = matcher(search.value);
-  let shown = 0;
-  for (const entry of entries) {
-    entry.card.hidden = !matches(entry);
-    if (!entry.card.hidden) shown += 1;
-  }
+  let matches = entries.filter(matcher(search.value));
+  // "20" on the way to "2026".
+  if (!matches.length) matches = entries.filter(({ year }) => year.startsWith(search.value.trim()));
+  const shown = matches.length;
+  for (const entry of entries) entry.card.hidden = !matches.includes(entry);
   status.className = shown ? 'sr-only' : 'empty-state';
   if (!shown) status.textContent = 'No matching issues.';
   else status.textContent = search.value.trim() ? `${shown} matching ${shown === 1 ? 'issue' : 'issues'}.` : '';
 };
 
+/** Keeps the search in the address, so it survives Back and can be shared. */
+const saveSearch = () => {
+  const url = new URL(location.href);
+  if (search.value.trim()) url.searchParams.set('q', search.value);
+  else url.searchParams.delete('q');
+  history.replaceState(history.state, '', url);
+};
+
 try {
-  const { data } = await getIssues({ per_page: 100, _embed: 1 });
+  const data = await getAllIssues({ _embed: 1 });
   data.sort((a, b) => Number(b.acf?.issue_no || 0) - Number(a.acf?.issue_no || 0));
   const issues = data.map(issue => ({
     issue,
@@ -56,10 +71,15 @@ try {
     const entries = issues.map(({ issue, title, number }, index) => ({
       card: cards[index],
       number: number.replace(/^0+/, ''),
-      text: words(`${title} issue fb ${number} ${dateLabel(issue.date)} ${dateLabel(issue.date, { month: 'long' })}`),
+      text: words(`${title} issue fb ${number} ${dateLabel(issue.date, { year: 'numeric' })}`),
+      months: words(`${dateLabel(issue.date, { month: 'short' })} ${dateLabel(issue.date, { month: 'long' })}`),
+      day: String(parseDate(issue.date)?.getDate() ?? ''),
+      year: String(parseDate(issue.date)?.getFullYear() ?? ''),
     }));
     search.disabled = false;
-    search.addEventListener('input', () => filter(entries));
+    search.value = new URLSearchParams(location.search).get('q') ?? '';
+    if (search.value) filter(entries);
+    search.addEventListener('input', () => { filter(entries); saveSearch(); });
   } else field.hidden = true;
 } catch (error) {
   field.hidden = true;

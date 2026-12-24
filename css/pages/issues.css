@@ -22,7 +22,8 @@
 .issue-heading h1 { margin-bottom: 8px; }
 .issue-heading p { margin: 0; }
 .issue-unavailable { max-width: 340px; }
-.issue-unavailable p { font-size: 1.1rem; }
+.issue-unavailable p { margin-top: 0; font-size: 1.1rem; }
+.issue-unavailable .open-pdf { margin-bottom: 18px; }
 
 /* Reader */
 .reader-button {
@@ -47,7 +48,8 @@
 @media (max-width: 850px) {
   .issue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 760px) {
+/* Narrow or short screens: the opposite of `roomy` in issue.js, where the page is wider or taller than the screen */
+@media not all and (min-width: 761px) and (min-height: 500px) {
   /* The page controls stay in reach while the page scrolls */
   .reader-bar { display: contents; }
   .reader-nav { position: sticky; z-index: 3; top: 0; justify-content: space-between; padding: 8px 0; border-top: 2px solid #eee9dd; background: var(--page-color); }

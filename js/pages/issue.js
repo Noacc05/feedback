@@ -28,7 +28,7 @@ async function openPdf(url, onProgress) {
   }
 }
 
-function startReader(reader, doc) {
+function startReader(reader, doc, url) {
   const $ = selector => reader.querySelector(selector);
   const bar = $('.reader-bar');
   const nav = $('.reader-nav');
@@ -41,6 +41,8 @@ function startReader(reader, doc) {
   let zoom = 1;
   let job = 0;
   let task = null;
+  let broken = false; // Something in this document failed to load.
+  let reopening = null;
   let shown = null; // { number, page, canvas, width, ratio }
 
   // aria-disabled, not disabled, so the button keeps keyboard focus at the first and last page.
@@ -66,6 +68,14 @@ function startReader(reader, doc) {
     stage.tabIndex = stage.scrollWidth > stage.clientWidth || stage.scrollHeight > stage.clientHeight ? 0 : -1;
   }
 
+  /** pdf.js never asks again for data that failed to arrive, so recovering takes a new document. */
+  async function reopen() {
+    const old = doc;
+    doc = await openPdf(url);
+    broken = false;
+    old.loadingTask.destroy();
+  }
+
   /** Draws the current page. A newer call replaces an unfinished one; the old page stays until the new one is ready. */
   async function draw() {
     job += 1;
@@ -74,7 +84,13 @@ function startReader(reader, doc) {
     task = null;
     reader.setAttribute('aria-busy', 'true');
     let page;
+    let source = doc;
     try {
+      if (broken && shown?.number !== number) {
+        await (reopening ??= reopen().finally(() => { reopening = null; }));
+        if (mine !== job) return;
+        source = doc;
+      }
       page = await doc.getPage(number);
       if (mine !== job) return;
       const width = pageWidth(page);
@@ -117,6 +133,7 @@ function startReader(reader, doc) {
         if (shown?.page === page) pageText.textContent = items.map(item => item.str + (item.hasEOL ? ' ' : '')).join('');
       }
     } catch (error) {
+      if (error.name !== 'RenderingCancelledException' && source === doc) broken = true;
       if (mine !== job || error.name === 'RenderingCancelledException') {
         // Skipped past before it was drawn: drop what was loaded for it.
         if (page && page.pageNumber !== number && page !== shown?.page) page.cleanup();
@@ -127,7 +144,14 @@ function startReader(reader, doc) {
       if (shown?.number === number) return;
       shown = null;
       pageText.textContent = '';
-      stage.innerHTML = '<p class="empty-state">This page could not be displayed. Use Open PDF above to read the issue.</p>';
+      stage.innerHTML = `<div class="empty-state"><p>This page could not be displayed. Try again, or
+        <a href="${escapeHtml(url)}" target="_blank" rel="noopener">open the PDF<span class="sr-only"> (new tab)</span></a>.</p>
+        ${button('retry', 'Try again')}</div>`;
+      $('[data-do="retry"]').addEventListener('click', () => {
+        stage.tabIndex = -1; // Keeps keyboard focus in the reader when the button goes.
+        stage.focus();
+        draw();
+      });
     }
   }
 
@@ -137,7 +161,10 @@ function startReader(reader, doc) {
     update();
     draw();
     // On phones a page is taller than the screen: start the new one from its top.
-    if (stage.getBoundingClientRect().top < 0) reader.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (stage.getBoundingClientRect().top < 0) {
+      reader.scrollTop = 0; // In full screen the reader itself scrolls.
+      reader.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
   }
 
   function zoomTo(value) {
@@ -203,6 +230,10 @@ const button = (action, text, label = '') =>
 // Issue cover image comes from the WordPress Featured Image.
 const coverMarkup = (issue, title) => `<div class="issue-cover">${imageMarkup(image(issue), escapeHtml(`${title} cover`))}</div>`;
 
+// The message comes first: under the cover it would be off the screen.
+const unavailableMarkup = (issue, title, message, link = '') =>
+  `<div class="issue-unavailable"><p>${message}</p>${link}${coverMarkup(issue, title)}</div>`;
+
 async function showReader(container, issue, url, title) {
   container.innerHTML = `<section class="reader" aria-label="Issue reader" aria-busy="true">
       <div class="reader-bar">
@@ -220,13 +251,18 @@ async function showReader(container, issue, url, title) {
       if (total) message.textContent = `Loading issue PDF… ${Math.min(100, Math.round((loaded / total) * 100))}%`;
     });
   } catch (error) {
+    // The server answered with an error, or with something that is not a PDF: the browser's viewer would fail too.
+    if (['ResponseException', 'InvalidPDFException'].includes(error.name)) {
+      console.error(error);
+      container.innerHTML = unavailableMarkup(issue, title, 'The PDF could not be loaded.');
+      return;
+    }
     // Most likely the CMS sends no CORS headers for uploads. The browser's own PDF viewer does not need them.
     console.warn('Page-by-page reader unavailable, using the browser PDF viewer.', error);
     // Browsers without a built-in viewer (Android) would download the file instead of showing it.
     if (navigator.pdfViewerEnabled === false) {
-      container.innerHTML = `<div class="issue-unavailable">${coverMarkup(issue, title)}
-        <p>This browser cannot show the issue on this page. Open the PDF to read it.</p>
-        <a class="reader-button open-pdf" href="${escapeHtml(url)}" target="_blank" rel="noopener">Open PDF<span class="sr-only"> (new tab)</span></a></div>`;
+      container.innerHTML = unavailableMarkup(issue, title, 'This browser cannot show the issue on this page. Open the PDF to read it.',
+        `<a class="reader-button open-pdf" href="${escapeHtml(url)}" target="_blank" rel="noopener">Open PDF<span class="sr-only"> (new tab)</span></a>`);
       return;
     }
     container.innerHTML = `<p class="reader-note">If the issue does not appear below, or stops after one page,
@@ -234,7 +270,7 @@ async function showReader(container, issue, url, title) {
       <iframe class="reader-frame" src="${escapeHtml(url)}" title="${escapeHtml(title)} PDF"></iframe>`;
     return;
   }
-  await startReader(reader, doc);
+  await startReader(reader, doc, url);
 }
 
 if (!slug) showMessage(root, 'Issue not found', 'This link does not say which issue to open. Choose an issue from the Issue Archive.');
@@ -255,8 +291,8 @@ else try {
     const body = root.querySelector('.issue-body');
     if (url) await showReader(body, issue, url, title);
     else {
-      const message = acfId(issue.acf?.pdf) ? 'The PDF could not be loaded. Please try again later.' : 'PDF not available yet.';
-      body.innerHTML = `<div class="issue-unavailable">${coverMarkup(issue, title)}<p>${message}</p></div>`;
+      const message = acfId(issue.acf?.pdf) ? 'The PDF could not be loaded.' : 'PDF not available yet.';
+      body.innerHTML = unavailableMarkup(issue, title, message);
     }
   }
 } catch (error) { showMessage(root, 'Issue could not load', 'The issue could not be loaded from WordPress. Please try again later.'); console.error(error); }
