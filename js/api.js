@@ -18,6 +18,15 @@ export async function get(path, params = {}) {
  */
 export const getIssues = (params = {}) => get('issues', { acf_format: 'standard', ...params });
 
+/** Every issue. WordPress returns at most 100 per request, so any further pages are fetched together after the first. */
+export async function getAllIssues(params = {}) {
+  const query = { per_page: 100, ...params };
+  const { data, total } = await getIssues(query);
+  const pages = Math.ceil(total / query.per_page);
+  const rest = await Promise.all(Array.from({ length: pages - 1 }, (_, index) => getIssues({ ...query, page: index + 2 })));
+  return [data, ...rest.map(page => page.data)].flat();
+}
+
 export const image = (post) =>
   post._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? '';
 

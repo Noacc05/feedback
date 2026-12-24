@@ -12,6 +12,6 @@
 .placeholder::before, .placeholder::after { content: ''; position: absolute; width: 140%; height: 2px; background: #e8e3d9; opacity: .75; }
 .placeholder::before { transform: rotate(32deg); }
 .placeholder::after { transform: rotate(-32deg); }
-.placeholder span { z-index: 1; padding: 6px 9px; background: #171615cc; }
+.placeholder span { z-index: 1; overflow-wrap: anywhere; padding: 6px 9px; background: #171615cc; }
 .event-date { display: block; margin-top: 5px; color: #d0cbc1; font-size: .88rem; }
 .empty-state { grid-column: 1 / -1; padding: 24px 0; opacity: .8; }

@@ -1,4 +1,4 @@
-import { get, getIssues, image } from '../api.js';
+import { get, getAllIssues, image } from '../api.js';
 import { escapeHtml, plainText, dateLabel, imageMarkup } from '../render.js';
 import { eventTimes, hasTime } from '../event.js';
 
@@ -43,8 +43,8 @@ const issueMessage = (text) => {
 };
 
 async function loadIssue() {
-  const { data } = await getIssues({ per_page: 100, _embed: 1 });
-  const [latest] = data.sort((a, b) => Number(b.acf?.issue_no || 0) - Number(a.acf?.issue_no || 0));
+  const issues = await getAllIssues({ _embed: 1 });
+  const [latest] = issues.sort((a, b) => Number(b.acf?.issue_no || 0) - Number(a.acf?.issue_no || 0));
   if (!latest) return issueMessage('No issues published yet.');
   const title = plainText(latest.title?.rendered) || 'Issue';
   const number = latest.acf?.issue_no;
