@@ -1,4 +1,4 @@
-import { get, image } from '../api.js';
+import { getIssues, image } from '../api.js';
 import { escapeHtml, dateLabel, imageMarkup, plainText, showError } from '../render.js';
 
 const grid = document.querySelector('#issues');
@@ -30,12 +30,12 @@ const filter = (entries) => {
 };
 
 try {
-  const { data } = await get('issues', { per_page: 100, _embed: 1 });
-  data.sort((a, b) => Number(b.acf?.issue_number || 0) - Number(a.acf?.issue_number || 0));
+  const { data } = await getIssues({ per_page: 100, _embed: 1 });
+  data.sort((a, b) => Number(b.acf?.issue_no || 0) - Number(a.acf?.issue_no || 0));
   const issues = data.map(issue => ({
     issue,
     title: plainText(issue.title?.rendered) || 'Issue',
-    number: String(issue.acf?.issue_number || ''),
+    number: String(issue.acf?.issue_no || ''),
   }));
   grid.innerHTML = issues.map(({ issue, title, number }) => {
     const name = number ? `FB#${number}` : title;

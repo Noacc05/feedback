@@ -1,4 +1,4 @@
-import { get, image } from '../api.js';
+import { get, getIssues, image } from '../api.js';
 import { escapeHtml, plainText, dateLabel, imageMarkup } from '../render.js';
 import { eventTimes, hasTime } from '../event.js';
 
@@ -43,11 +43,11 @@ const issueMessage = (text) => {
 };
 
 async function loadIssue() {
-  const { data } = await get('issues', { per_page: 100, _embed: 1 });
-  const [latest] = data.sort((a, b) => Number(b.acf?.issue_number || 0) - Number(a.acf?.issue_number || 0));
+  const { data } = await getIssues({ per_page: 100, _embed: 1 });
+  const [latest] = data.sort((a, b) => Number(b.acf?.issue_no || 0) - Number(a.acf?.issue_no || 0));
   if (!latest) return issueMessage('No issues published yet.');
   const title = plainText(latest.title?.rendered) || 'Issue';
-  const number = latest.acf?.issue_number;
+  const number = latest.acf?.issue_no;
   // Cover is the issue's WordPress Featured Image.
   issueRoot.innerHTML = `<a href="issue.html?slug=${encodeURIComponent(latest.slug)}">
     ${imageMarkup(image(latest), escapeHtml(`${title} cover`), 'issue-cover')}
