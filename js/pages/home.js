@@ -1,19 +1,26 @@
-import { get, getAllIssues, image } from '../api.js';
+import { get, getAllIssues, getHomePage, image } from '../api.js';
 import { escapeHtml, plainText, dateLabel, imageMarkup } from '../render.js';
 import { eventTimes, hasTime } from '../event.js';
+import { takeGalleryPhotos, startCarousel } from '../carousel.js';
 
 const aboutRoot = document.querySelector('#about-copy');
+const carouselRoot = document.querySelector('#carousel');
 const eventsRoot = document.querySelector('#home-events');
 const issueRoot = document.querySelector('#new-issue');
 
 async function loadAbout() {
-  const { data } = await get('pages', { slug: 'home' });
-  aboutRoot.innerHTML = data[0]?.content?.rendered ?? '';
+  const page = await getHomePage();
+  // A template is inert, so gallery images do not load before they are moved to the carousel.
+  const template = document.createElement('template');
+  template.innerHTML = page?.content?.rendered ?? '';
+  const photos = takeGalleryPhotos(template.content);
+  aboutRoot.innerHTML = template.innerHTML;
   // The WordPress editor leaves blank paragraphs (often just &nbsp;) behind.
   for (const p of aboutRoot.querySelectorAll('p')) {
     if (!p.textContent.trim() && !p.querySelector('img, picture, video, audio, iframe, svg')) p.remove();
   }
   aboutRoot.hidden = !aboutRoot.children.length && !aboutRoot.textContent.trim();
+  startCarousel(carouselRoot, photos);
 }
 
 const eventDate = start => dateLabel(start, {
@@ -56,7 +63,7 @@ async function loadIssue() {
 }
 
 // Each column loads on its own, so one failed request leaves the others intact.
-loadAbout().catch(error => { aboutRoot.hidden = true; console.error(error); });
+loadAbout().catch(error => { aboutRoot.hidden = true; carouselRoot.hidden = true; console.error(error); });
 loadEvents().catch(error => {
   eventsRoot.innerHTML = '<li class="home-status">Could not load upcoming events.</li>';
   console.error(error);

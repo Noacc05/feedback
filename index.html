@@ -4,12 +4,12 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Feedback Magazine</title><meta name="description" content="Feedback Magazine: read articles, browse the issue archive, see upcoming events and meet the team."><link rel="icon" type="image/png" href="assets/feedback_logo.png">
   <link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages/home.css">
-  <script type="module" src="js/nav.js"></script><script type="module" src="js/pages/home.js"></script>
+  <script type="module" src="js/nav.js"></script><script type="module" src="js/header.js"></script><script type="module" src="js/pages/home.js"></script>
 </head>
 <body><a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <!-- Replace this slot with the magazine's header/banner photo. -->
-    <div class="header-image-slot" aria-label="Header photo placeholder"></div><div class="tear-edge" aria-hidden="true"></div>
+    <!-- js/header.js puts the WordPress "home" page's Featured Image in this slot. -->
+    <div class="header-image-slot" aria-hidden="true"></div><div class="tear-edge" aria-hidden="true"></div>
     <a class="brand" href="index.html" aria-label="Feedback Magazine home"><img src="assets/feedback_banner.png" alt="Feedback Magazine!"></a>
     <nav class="navbar" aria-label="Main navigation"><ul class="nav-links">
       <li><a href="articles.html">Read Articles</a></li><li><a href="issues.html">Issue Archive</a></li><li><a href="events.html">Schedule</a></li><li><a href="contact.html">Team/Contact</a></li>
@@ -17,8 +17,16 @@
   </header>
   <main id="main" tabindex="-1" class="page-shell"><div class="home-columns">
     <section class="home-intro"><h1>What's Feedback</h1><div id="about-copy"><p class="home-status">Loading…</p></div>
-      <!-- Replace this X-box with the rotating editorial photo carousel. -->
-      <div class="placeholder carousel-placeholder" aria-label="Photo carousel placeholder"><span>ROTATING PHOTO<br>CAROUSEL</span></div>
+      <!-- Photos come from the Gallery blocks on the WordPress "home" page (js/carousel.js). -->
+      <section class="carousel" id="carousel" aria-label="Photos" aria-roledescription="carousel">
+        <div class="carousel-slides"></div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-previous" aria-label="Previous photo">Prev</button>
+          <button type="button" class="carousel-toggle">Pause</button>
+          <button type="button" class="carousel-next" aria-label="Next photo">Next</button>
+          <p class="carousel-status"></p>
+        </div>
+      </section>
     </section>
     <section class="column-divider"><h2>Upcoming</h2><ul class="event-list" id="home-events"><li class="home-status">Loading…</li></ul></section>
     <section class="column-divider new-issue"><h2>New Issue</h2><div id="new-issue"><div class="placeholder"><span>Loading…</span></div></div></section>

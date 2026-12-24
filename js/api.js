@@ -27,6 +27,10 @@ export async function getAllIssues(params = {}) {
   return [data, ...rest.map(page => page.data)].flat();
 }
 
+let homePage;
+/** The WordPress "home" page (header photo, About text and gallery), requested once however many callers need it. */
+export const getHomePage = () => (homePage ??= get('pages', { slug: 'home', _embed: 1 }).then(({ data }) => data[0]));
+
 export const image = (post) =>
   post._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? '';
 
@@ -39,7 +43,8 @@ export const acfId = (value) => {
   return /^[1-9]\d*$/.test(id) ? Number(id) : null;
 };
 
-const httpUrl = (value) => {
+/** The value as an absolute http(s) URL, or '' if it is anything else. */
+export const httpUrl = (value) => {
   if (typeof value !== 'string') return '';
   try {
     const url = new URL(value.trim());

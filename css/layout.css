@@ -6,10 +6,7 @@
           mask: url('../assets/header_mask.png') 0 0 / 100% 100% no-repeat;
   background: repeating-linear-gradient(125deg, #242423 0 2px, #31302f 3px 4px, #1d1d1c 5px 9px);
 }
-.header-image-slot::after {
-  content: 'HEADER PHOTO GOES HERE'; position: absolute; inset: 0 0 50%; display: grid; place-items: center;
-  color: #96918a; font: 700 12px Arial, sans-serif; letter-spacing: .12em; opacity: .65;
-}
+.header-image-slot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .tear-edge { position: absolute; z-index: 1; inset: 0; background: url('../assets/header_tear.png') 0 0 / 100% 100% no-repeat; pointer-events: none; }
 .brand { position: absolute; z-index: 4; top: 0; left: 0; display: block; line-height: 0; text-decoration: none; background: #171615; }
 .brand img { display: block; height: clamp(50px, 6vw, 84px); width: auto; }
@@ -48,7 +45,6 @@
     -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% 60px no-repeat, url('../assets/header_mask.png') var(--tear);
             mask: linear-gradient(#000, #000) 0 0 / 100% 60px no-repeat, url('../assets/header_mask.png') var(--tear);
   }
-  .header-image-slot::after { inset: 60px 0 auto; line-height: 14px; }
   .tear-edge { background: url('../assets/header_tear.png') var(--tear); }
   .navbar { position: relative; inset: auto; width: min(100% - 32px, 650px); margin: 0 auto; }
   .nav-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; transform: none; }
