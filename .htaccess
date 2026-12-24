@@ -1,0 +1,12 @@
+# Hostinger lets browsers keep scripts and styles for 7 days, which mixes old files with new pages
+# after an update. no-cache: browsers keep them, but check for a newer version each time.
+<IfModule mod_expires.c>
+  <FilesMatch "\.(html|css|js)$">
+    ExpiresActive Off
+  </FilesMatch>
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
