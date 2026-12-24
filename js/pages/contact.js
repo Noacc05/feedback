@@ -29,8 +29,6 @@ const memberMarkup = (person) => {
 async function loadTeam() {
   try {
     const { data: team } = await get('team', { per_page: 100, _embed: 1 });
-    // CSS lays out one person as a feature, and two or four as pairs.
-    teamRoot.dataset.count = team.length;
     teamRoot.innerHTML = team.map(memberMarkup).join('') || '<p class="empty-state">No team members published yet.</p>';
   } catch (error) {
     showError(teamRoot, 'Team information could not be loaded from WordPress.');
